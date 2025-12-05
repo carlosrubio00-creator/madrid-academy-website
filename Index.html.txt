@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Madrid Academy - Premier IT & Tech Education in Spain's vibrant capital. Data Science, Full-Stack Development, Cloud & DevOps, AI/ML courses.">
+    <meta name="keywords" content="Madrid, Tech Education, IT Courses, Data Science, Programming, Spain, Technology Academy">
+    <meta name="author" content="Madrid Academy">
+    <meta property="og:title" content="Madrid Academy - Tech Education in Spain">
+    <meta property="og:description" content="Premier IT & Tech Education in Spain's vibrant capital">
+    <meta property="og:type" content="website">
+    
+    <title>Madrid Academy - Tech Education in Spain</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_the_Community_of_Madrid.svg/1200px-Flag_of_the_Community_of_Madrid.svg.png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Styles -->
+    <style>
+        :root {
+            --primary-color: #C60B1E; /* Madrid flag red */
+            --secondary-color: #FFC400; /* Madrid flag yellow */
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --tech-blue: #2962ff;
+            --tech-purple: #7b1fa2;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --header-height: 80px;
+        }
+        
+        .dark-mode {
+            --primary-color: #ff6b6b;
+            --secondary-color: #ffd166;
+            --dark-color: #121212;
+            --light-color: #1e1e1e;
+            --tech-blue: #64b5f6;
+            --tech-purple: #ba68c8;
+            --gray-color: #b0b0b0;
+            --light-gray: #2d2d2d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light-color);
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(26, 26, 46, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: var(--header-height);
+        }
+        
+        header.scrolled {
+            background-color: var(--dark-color);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 100%;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        /* New Logo with Madrid Flag */
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .logo-top {
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-top::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+        }
+        
+        .logo-code {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+            line-height: 1;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-bottom {
+            height: 30px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_the_Community_of_Madrid.svg/1200px-Flag_of_the_Community_of_Madrid.svg.png') center/cover;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .logo-text {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+        }
+        
+        .logo-text span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .language-flag {
+            width: 30px;
+            height: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .language-flag.active {
+            border-color: var(--secondary-color);
+        }
+        
+        .language-flag img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: var(--header-height);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--secondary-color);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #a30918;
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        /* Video Background */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+            scroll-margin-top: var(--header-height);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .section-title p {
+            color: var(--gray-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Welcome & Why Madrid Section */
+        .welcome-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .welcome-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .welcome-content p {
+            margin-bottom: 20px;
+            color: var(--gray-color);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .dark-mode .benefit-card {
+            background-color: var(--light-gray);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-card i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* Popular Courses - FIXED ALIGNMENT */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            min-height: 550px;
+        }
+        
+        .dark-mode .course-card {
+            background-color: var(--light-gray);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .course-img {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .course-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .course-card:hover .course-img img {
+            transform: scale(1.05);
+        }
+        
+        .course-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            min-height: 60px;
+            line-height: 1.3;
+        }
+        
+        .course-content p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray-color);
+            font-size: 14px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .course-price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .course-button {
+            margin-top: auto;
+        }
+        
+        /* Our Programs */
+        .programs-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .program-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .dark-mode .program-item {
+            background-color: var(--light-gray);
+        }
+        
+        .program-header {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .program-header:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .program-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .program-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+        
+        .program-name h4 {
+            font-size: 20px;
+            color: var(--dark-color);
+        }
+        
+        .program-toggle {
+            font-size: 24px;
+            color: var(--gray-color);
+            transition: var(--transition);
+        }
+        
+        .program-item.active .program-toggle {
+            transform: rotate(180deg);
+            color: var(--primary-color);
+        }
+        
+        .program-content {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .program-item.active .program-content {
+            padding: 0 25px 25px;
+            max-height: 1000px;
+        }
+        
+        .program-content p {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        .program-features {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .program-features li {
+            padding: 8px 0;
+            color: var(--gray-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .program-features li i {
+            color: var(--primary-color);
+        }
+        
+        /* Application Form */
+        .application-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .dark-mode .application-form {
+            background-color: var(--light-gray);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .dark-mode .form-control {
+            border-color: #555;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(198, 11, 30, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Testimonials - FIXED LANGUAGE ISSUE */
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .testimonial-person {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: var(--border-radius);
+        }
+        
+        .testimonial-person:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .testimonial-person.active {
+            background-color: rgba(198, 11, 30, 0.1);
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .testimonial-person.active .testimonial-avatar {
+            border-color: var(--primary-color);
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-person h4 {
+            font-size: 18px;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-person p {
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+        
+        .testimonial-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            position: relative;
+        }
+        
+        .dark-mode .testimonial-content {
+            background-color: var(--light-gray);
+        }
+        
+        .testimonial-content::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 80px;
+            color: var(--primary-color);
+            opacity: 0.2;
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-text {
+            font-size: 18px;
+            font-style: italic;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .testimonial-author h4 {
+            font-size: 20px;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-author p {
+            color: var(--gray-color);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .dark-mode .contact-form {
+            background-color: var(--light-gray);
+        }
+        
+        /* Partners */
+        .partners-section {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+        }
+        
+        .dark-mode .partners-section {
+            background-color: #252525;
+        }
+        
+        .partners-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .partners-title h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            color: var(--dark-color);
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .partner-logo {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .dark-mode .partner-logo {
+            background-color: #2d2d2d;
+        }
+        
+        .partner-logo:hover {
+            transform: translateY(-5px);
+        }
+        
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 60px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+        
+        .partner-logo:hover img {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo .logo-icon {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .footer-logo .logo-text {
+            font-size: 22px;
+        }
+        
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h4, .footer-contact h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h4::after, .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+            margin-top: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        
+        .chatbot-toggle:hover {
+            background-color: #a30918;
+            transform: scale(1.1);
+        }
+        
+        .chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+        }
+        
+        .dark-mode .chatbot-container {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        .chatbot-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chatbot-header h4 {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .bot-message {
+            background-color: var(--light-gray);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .dark-mode .chatbot-input {
+            border-top-color: #444;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .dark-mode .chatbot-input input {
+            background-color: #333;
+            border-color: #555;
+            color: white;
+        }
+        
+        .chatbot-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-menu a {
+                display: block;
+                padding: 15px 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+            
+            .courses-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .application-form, .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .testimonial-content {
+                padding: 30px 20px;
+            }
+            
+            .chatbot-container {
+                width: 90%;
+                right: 5%;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .visible {
+            display: block !important;
+        }
+        
+        .show-es .lang-en {
+            display: none !important;
+        }
+        
+        .show-es .lang-es {
+            display: block !important;
+        }
+        
+        .show-es .lang-es-flex {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <div class="logo-container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <div class="logo-top">
+                            <div class="logo-code">&lt;MA&gt;</div>
+                        </div>
+                        <div class="logo-bottom"></div>
+                    </div>
+                    <div class="logo-text">Madrid<span>Academy</span></div>
+                </a>
+            </div>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#apply">Apply</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="language-switcher">
+                <div class="language-flag active" id="englishFlag">
+                    <img src="https://flagcdn.com/w80/gb.png" alt="English">
+                </div>
+                <div class="language-flag" id="spanishFlag">
+                    <img src="https://flagcdn.com/w80/es.png" alt="Español">
+                </div>
+                <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <video autoplay muted loop class="video-bg">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-hacker-typing-on-computer-while-looking-at-digital-49938-large.mp4" type="video/mp4">
+        </video>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="lang-en">Tech Education in <span>Madrid</span></h1>
+                <h1 class="lang-es hidden">Educación Tecnológica en <span>Madrid</span></h1>
+                <p class="lang-en">Join Madrid Academy and launch your tech career in one of Europe's most vibrant capitals. Learn from industry experts in Data Science, Full-Stack Development, Cloud & DevOps, and more.</p>
+                <p class="lang-es hidden">Únete a Madrid Academy y lanza tu carrera tecnológica en una de las capitales más vibrantes de Europa. Aprende de expertos de la industria en Ciencia de Datos, Desarrollo Full-Stack, Cloud & DevOps, y más.</p>
+                <div class="hero-buttons">
+                    <a href="#apply" class="btn btn-primary lang-en">Apply Now</a>
+                    <a href="#apply" class="btn btn-primary lang-es hidden">Solicitar Ahora</a>
+                    <a href="#courses" class="btn btn-secondary lang-en">View Courses</a>
+                    <a href="#courses" class="btn btn-secondary lang-es hidden">Ver Cursos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Welcome & Why Madrid Section -->
+    <section id="welcome">
+        <div class="container">
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h3 class="lang-en">Welcome to Madrid Academy</h3>
+                    <h3 class="lang-es hidden">Bienvenido a Madrid Academy</h3>
+                    <p class="lang-en">Madrid Academy is a premier technology education institution located in the heart of Spain's vibrant capital. We offer cutting-edge IT and tech programs designed to equip students with the skills needed for today's digital economy.</p>
+                    <p class="lang-es hidden">Madrid Academy es una institución de educación tecnológica de primer nivel ubicada en el corazón de la vibrante capital de España. Ofrecemos programas de TI y tecnología de vanguardia diseñados para equipar a los estudiantes con las habilidades necesarias para la economía digital actual.</p>
+                    <p class="lang-en">Our academy combines Madrid's rich cultural heritage with state-of-the-art tech education, creating a unique learning environment that inspires innovation and creativity.</p>
+                    <p class="lang-es hidden">Nuestra academia combina la rica herencia cultural de Madrid con la educación tecnológica de última generación, creando un entorno de aprendizaje único que inspira innovación y creatividad.</p>
+                </div>
+                <div class="welcome-content">
+                    <h3 class="lang-en">Why Study in Madrid?</h3>
+                    <h3 class="lang-es hidden">¿Por qué Estudiar en Madrid?</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <i class="fas fa-globe-europe"></i>
+                            <h4 class="lang-en">Tech Hub of Southern Europe</h4>
+                            <h4 class="lang-es hidden">Centro Tecnológico del Sur de Europa</h4>
+                            <p class="lang-en">Madrid is home to numerous tech startups, innovation centers, and multinational companies.</p>
+                            <p class="lang-es hidden">Madrid alberga numerosas startups tecnológicas, centros de innovación y empresas multinacionales.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4 class="lang-en">World-Class Education</h4>
+                            <h4 class="lang-es hidden">Educación de Clase Mundial</h4>
+                            <p class="lang-en">Learn from industry professionals with real-world experience in cutting-edge technologies.</p>
+                            <p class="lang-es hidden">Aprende de profesionales de la industria con experiencia real en tecnologías de vanguardia.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i class="fas fa-life-ring"></i>
+                            <h4 class="lang-en">Vibrant Student Life</h4>
+                            <h4 class="lang-es hidden">Vida Estudiantil Vibrante</h4>
+                            <p class="lang-en">Experience Madrid's rich culture, cuisine, and nightlife while pursuing your tech education.</p>
+                            <p class="lang-es hidden">Experimenta la rica cultura, gastronomía y vida nocturna de Madrid mientras cursas tu educación tecnológica.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i class="fas fa-briefcase"></i>
+                            <h4 class="lang-en">Career Opportunities</h4>
+                            <h4 class="lang-es hidden">Oportunidades de Carrera</h4>
+                            <p class="lang-en">Strong connections with Madrid's tech industry provide excellent internship and job placement.</p>
+                            <p class="lang-es hidden">Fuertes conexiones con la industria tecnológica de Madrid proporcionan excelentes prácticas y colocación laboral.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Popular Courses -->
+    <section id="courses" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang-en">Popular Courses</h2>
+                <h2 class="lang-es hidden">Cursos Populares</h2>
+                <p class="lang-en">Choose from our wide range of cutting-edge tech courses designed for the digital economy.</p>
+                <p class="lang-es hidden">Elige entre nuestra amplia gama de cursos tecnológicos de vanguardia diseñados para la economía digital.</p>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Data Science">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="lang-en">Data Science & Analytics</h3>
+                        <h3 class="lang-es hidden">Ciencia de Datos y Analítica</h3>
+                        <p class="lang-en">Master data analysis, machine learning, and visualization techniques using Python, R, and SQL. Perfect for aspiring data scientists and analysts.</p>
+                        <p class="lang-es hidden">Domina el análisis de datos, el aprendizaje automático y las técnicas de visualización usando Python, R y SQL. Perfecto para aspirantes a científicos de datos y analistas.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 12 Weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> Advanced</span>
+                        </div>
+                        <div class="course-price">€2,400</div>
+                        <div class="course-button">
+                            <a href="#apply" class="btn btn-primary lang-en">Apply Now</a>
+                            <a href="#apply" class="btn btn-primary lang-es hidden">Solicitar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Full-Stack Development">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="lang-en">Full-Stack Development</h3>
+                        <h3 class="lang-es hidden">Desarrollo Full-Stack</h3>
+                        <p class="lang-en">Become a full-stack developer mastering both front-end and back-end technologies. Build complete web applications from scratch.</p>
+                        <p class="lang-es hidden">Conviértete en desarrollador full-stack dominando tecnologías tanto front-end como back-end. Construye aplicaciones web completas desde cero.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 16 Weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> Intermediate</span>
+                        </div>
+                        <div class="course-price">€2,800</div>
+                        <div class="course-button">
+                            <a href="#apply" class="btn btn-primary lang-en">Apply Now</a>
+                            <a href="#apply" class="btn btn-primary lang-es hidden">Solicitar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Cloud & DevOps">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="lang-en">Cloud & DevOps Engineering</h3>
+                        <h3 class="lang-es hidden">Ingeniería Cloud & DevOps</h3>
+                        <p class="lang-en">Learn cloud infrastructure, containerization, and CI/CD pipelines with AWS, Docker, and Kubernetes. Ideal for cloud engineers.</p>
+                        <p class="lang-es hidden">Aprende infraestructura cloud, contenedores y pipelines CI/CD con AWS, Docker y Kubernetes. Ideal para ingenieros de cloud.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 14 Weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> Advanced</span>
+                        </div>
+                        <div class="course-price">€2,600</div>
+                        <div class="course-button">
+                            <a href="#apply" class="btn btn-primary lang-en">Apply Now</a>
+                            <a href="#apply" class="btn btn-primary lang-es hidden">Solicitar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Our Programs -->
+    <section id="programs">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang-en">Our Programs</h2>
+                <h2 class="lang-es hidden">Nuestros Programas</h2>
+                <p class="lang-en">Comprehensive tech programs designed to transform beginners into industry-ready professionals.</p>
+                <p class="lang-es hidden">Programas tecnológicos integrales diseñados para transformar principiantes en profesionales listos para la industria.</p>
+            </div>
+            
+            <div class="programs-container">
+                <div class="program-item" id="program1">
+                    <div class="program-header">
+                        <div class="program-title">
+                            <div class="program-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="program-name">
+                                <h4 class="lang-en">Software Engineering Immersive</h4>
+                                <h4 class="lang-es hidden">Inmersión en Ingeniería de Software</h4>
+                            </div>
+                        </div>
+                        <div class="program-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="program-content">
+                        <p class="lang-en">A comprehensive 16-week program covering full-stack development, algorithms, data structures, and software architecture. Graduates are prepared for roles as junior software engineers.</p>
+                        <p class="lang-es hidden">Un programa integral de 16 semanas que cubre desarrollo full-stack, algoritmos, estructuras de datos y arquitectura de software. Los graduados están preparados para roles como ingenieros de software junior.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> <span class="lang-en">HTML, CSS, JavaScript, React</span><span class="lang-es hidden">HTML, CSS, JavaScript, React</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Node.js, Express, MongoDB</span><span class="lang-es hidden">Node.js, Express, MongoDB</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Data Structures & Algorithms</span><span class="lang-es hidden">Estructuras de Datos y Algoritmos</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Agile Methodologies & Scrum</span><span class="lang-es hidden">Metodologías Ágiles y Scrum</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">RESTful API Development</span><span class="lang-es hidden">Desarrollo de API RESTful</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Git & Version Control</span><span class="lang-es hidden">Git y Control de Versiones</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Testing & Debugging</span><span class="lang-es hidden">Pruebas y Depuración</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Career Support & Interview Prep</span><span class="lang-es hidden">Apoyo Profesional y Preparación para Entrevistas</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="program-item" id="program2">
+                    <div class="program-header">
+                        <div class="program-title">
+                            <div class="program-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="program-name">
+                                <h4 class="lang-en">Data Science & AI</h4>
+                                <h4 class="lang-es hidden">Ciencia de Datos e IA</h4>
+                            </div>
+                        </div>
+                        <div class="program-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="program-content">
+                        <p class="lang-en">Master the complete data science workflow from data collection and cleaning to machine learning model deployment. Includes hands-on projects with real datasets.</p>
+                        <p class="lang-es hidden">Domina el flujo de trabajo completo de ciencia de datos desde la recolección y limpieza de datos hasta la implementación de modelos de aprendizaje automático. Incluye proyectos prácticos con conjuntos de datos reales.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Python for Data Science (NumPy, Pandas)</span><span class="lang-es hidden">Python para Ciencia de Datos (NumPy, Pandas)</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Machine Learning & Deep Learning</span><span class="lang-es hidden">Aprendizaje Automático y Aprendizaje Profundo</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Data Visualization with Tableau & Matplotlib</span><span class="lang-es hidden">Visualización de Datos con Tableau y Matplotlib</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">SQL & Database Management</span><span class="lang-es hidden">SQL y Gestión de Bases de Datos</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Big Data Technologies (Spark, Hadoop)</span><span class="lang-es hidden">Tecnologías de Big Data (Spark, Hadoop)</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Natural Language Processing</span><span class="lang-es hidden">Procesamiento de Lenguaje Natural</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Statistical Analysis & Hypothesis Testing</span><span class="lang-es hidden">Análisis Estadístico y Pruebas de Hipótesis</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">AI Ethics & Responsible AI</span><span class="lang-es hidden">Ética de IA e IA Responsable</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="program-item" id="program3">
+                    <div class="program-header">
+                        <div class="program-title">
+                            <div class="program-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="program-name">
+                                <h4 class="lang-en">Cloud & DevOps Engineering</h4>
+                                <h4 class="lang-es hidden">Ingeniería Cloud & DevOps</h4>
+                            </div>
+                        </div>
+                        <div class="program-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="program-content">
+                        <p class="lang-en">Learn to design, build, and maintain scalable cloud infrastructure. Master containerization, orchestration, and CI/CD pipelines used by top tech companies.</p>
+                        <p class="lang-es hidden">Aprende a diseñar, construir y mantener infraestructura cloud escalable. Domina la contenedorización, orquestación y pipelines CI/CD utilizados por las principales empresas tecnológicas.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> <span class="lang-en">AWS Certified Solutions Architect</span><span class="lang-es hidden">Arquitecto de Soluciones Certificado AWS</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Docker & Kubernetes</span><span class="lang-es hidden">Docker y Kubernetes</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Infrastructure as Code (Terraform, CloudFormation)</span><span class="lang-es hidden">Infraestructura como Código (Terraform, CloudFormation)</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">CI/CD with Jenkins, GitLab & GitHub Actions</span><span class="lang-es hidden">CI/CD con Jenkins, GitLab y GitHub Actions</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Monitoring & Logging (Prometheus, Grafana)</span><span class="lang-es hidden">Monitoreo y Registro (Prometheus, Grafana)</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Networking & Security in Cloud</span><span class="lang-es hidden">Redes y Seguridad en la Nube</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Serverless Architecture (Lambda, API Gateway)</span><span class="lang-es hidden">Arquitectura Serverless (Lambda, API Gateway)</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Disaster Recovery & Backup Strategies</span><span class="lang-es hidden">Recuperación ante Desastres y Estrategias de Backup</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="program-item" id="program4">
+                    <div class="program-header">
+                        <div class="program-title">
+                            <div class="program-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="program-name">
+                                <h4 class="lang-en">Cybersecurity</h4>
+                                <h4 class="lang-es hidden">Ciberseguridad</h4>
+                            </div>
+                        </div>
+                        <div class="program-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="program-content">
+                        <p class="lang-en">Develop skills to protect systems, networks, and programs from digital attacks. Learn ethical hacking, network security, and risk management.</p>
+                        <p class="lang-es hidden">Desarrolla habilidades para proteger sistemas, redes y programas de ataques digitales. Aprende hacking ético, seguridad de redes y gestión de riesgos.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Network Security & Ethical Hacking</span><span class="lang-es hidden">Seguridad de Redes y Hacking Ético</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Cryptography & PKI</span><span class="lang-es hidden">Criptografía y PKI</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Incident Response & Digital Forensics</span><span class="lang-es hidden">Respuesta a Incidentes y Forense Digital</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Security Compliance & Auditing</span><span class="lang-es hidden">Cumplimiento de Seguridad y Auditoría</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Threat Intelligence & Malware Analysis</span><span class="lang-es hidden">Inteligencia de Amenazas y Análisis de Malware</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Cloud Security & DevSecOps</span><span class="lang-es hidden">Seguridad en la Nube y DevSecOps</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Penetration Testing & Vulnerability Assessment</span><span class="lang-es hidden">Pruebas de Penetración y Evaluación de Vulnerabilidades</span></li>
+                            <li><i class="fas fa-check"></i> <span class="lang-en">Security Operations Center (SOC) Fundamentals</span><span class="lang-es hidden">Fundamentos del Centro de Operaciones de Seguridad (SOC)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Application Form -->
+    <section id="apply" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang-en">Apply Now</h2>
+                <h2 class="lang-es hidden">Solicitar Ahora</h2>
+                <p class="lang-en">Start your tech journey in Madrid. Fill out the application form and we'll contact you within 24 hours.</p>
+                <p class="lang-es hidden">Comienza tu viaje tecnológico en Madrid. Completa el formulario de solicitud y nos pondremos en contacto contigo en 24 horas.</p>
+            </div>
+            
+            <div class="application-form">
+                <form id="applicationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName" class="lang-en">Full Name *</label>
+                            <label for="fullName" class="lang-es hidden">Nombre Completo *</label>
+                            <input type="text" id="fullName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="lang-en">Email Address *</label>
+                            <label for="email" class="lang-es hidden">Dirección de Email *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="lang-en">Phone Number</label>
+                            <label for="phone" class="lang-es hidden">Número de Teléfono</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="country" class="lang-en">Country</label>
+                            <label for="country" class="lang-es hidden">País</label>
+                            <input type="text" id="country" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="program" class="lang-en">Select Program *</label>
+                        <label for="program" class="lang-es hidden">Seleccionar Programa *</label>
+                        <select id="program" class="form-control" required>
+                            <option value="" class="lang-en">Choose a program...</option>
+                            <option value="" class="lang-es hidden">Elige un programa...</option>
+                            <option value="software" class="lang-en">Software Engineering Immersive</option>
+                            <option value="software" class="lang-es hidden">Inmersión en Ingeniería de Software</option>
+                            <option value="data" class="lang-en">Data Science & AI</option>
+                            <option value="data" class="lang-es hidden">Ciencia de Datos e IA</option>
+                            <option value="cloud" class="lang-en">Cloud & DevOps Engineering</option>
+                            <option value="cloud" class="lang-es hidden">Ingeniería Cloud & DevOps</option>
+                            <option value="cyber" class="lang-en">Cybersecurity</option>
+                            <option value="cyber" class="lang-es hidden">Ciberseguridad</option>
+                            <option value="other" class="lang-en">Other (specify in message)</option>
+                            <option value="other" class="lang-es hidden">Otro (especificar en mensaje)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="lang-en">Message / Additional Information</label>
+                        <label for="message" class="lang-es hidden">Mensaje / Información Adicional</label>
+                        <textarea id="message" class="form-control"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary lang-en" style="width: 100%;">Submit Application</button>
+                    <button type="submit" class="btn btn-primary lang-es hidden" style="width: 100%;">Enviar Solicitud</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials - CORRECTED VERSION -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang-en">Student Testimonials</h2>
+                <h2 class="lang-es hidden">Testimonios de Estudiantes</h2>
+                <p class="lang-en">Hear from our graduates about their experiences at Madrid Academy.</p>
+                <p class="lang-es hidden">Escucha a nuestros graduados sobre sus experiencias en Madrid Academy.</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-nav">
+                    <div class="testimonial-person active" data-testimonial="1">
+                        <div class="testimonial-avatar">
+                            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Anna R.">
+                        </div>
+                        <h4>Anna R.</h4>
+                        <p class="lang-en">Data Science Graduate</p>
+                        <p class="lang-es hidden">Graduada en Ciencia de Datos</p>
+                    </div>
+                    
+                    <div class="testimonial-person" data-testimonial="2">
+                        <div class="testimonial-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="David M.">
+                        </div>
+                        <h4>David M.</h4>
+                        <p class="lang-en">Full-Stack Graduate</p>
+                        <p class="lang-es hidden">Graduado en Full-Stack</p>
+                    </div>
+                    
+                    <div class="testimonial-person" data-testimonial="3">
+                        <div class="testimonial-avatar">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Sophie T.">
+                        </div>
+                        <h4>Sophie T.</h4>
+                        <p class="lang-en">Cloud Engineering Graduate</p>
+                        <p class="lang-es hidden">Graduada en Ingeniería Cloud</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial-content">
+                    <!-- Testimonial 1 - Anna -->
+                    <div class="testimonial-text lang-en active-testimonial" id="testimonial1-en">
+                        "Studying at Madrid Academy was transformative. The Data Science program provided me with practical skills that I immediately applied in my job. The instructors were industry professionals who genuinely cared about our success. Living in Madrid while studying was an incredible bonus - the city's energy and tech ecosystem are amazing!"
+                    </div>
+                    <div class="testimonial-text lang-es hidden" id="testimonial1-es">
+                        "Estudiar en Madrid Academy fue transformador. El programa de Ciencia de Datos me proporcionó habilidades prácticas que apliqué inmediatamente en mi trabajo. Los instructores eran profesionales de la industria que realmente se preocupaban por nuestro éxito. ¡Vivir en Madrid mientras estudiaba fue una ventaja increíble: la energía de la ciudad y su ecosistema tecnológico son asombrosos!"
+                    </div>
+                    
+                    <!-- Testimonial 2 - David -->
+                    <div class="testimonial-text lang-en hidden" id="testimonial2-en">
+                        "As a career changer, I was nervous about entering tech. Madrid Academy's Full-Stack program gave me the confidence and skills to succeed. The project-based curriculum meant I graduated with a portfolio that impressed employers. I landed a developer job just two weeks after graduation! The career support team was exceptional."
+                    </div>
+                    <div class="testimonial-text lang-es hidden" id="testimonial2-es">
+                        "Como alguien que cambió de carrera, estaba nervioso por entrar en tecnología. El programa Full-Stack de Madrid Academy me dio la confianza y las habilidades para triunfar. El currículo basado en proyectos significó que me gradué con un portafolio que impresionó a los empleadores. ¡Conseguí un trabajo como desarrollador solo dos semanas después de graduarme! El equipo de apoyo profesional fue excepcional."
+                    </div>
+                    
+                    <!-- Testimonial 3 - Sophie -->
+                    <div class="testimonial-text lang-en hidden" id="testimonial3-en">
+                        "The Cloud & DevOps program exceeded my expectations. We worked with real AWS infrastructure, Docker containers, and Kubernetes clusters. The career services team helped me prepare for interviews and negotiate my offer. I now work as a DevOps Engineer at a leading tech company here in Madrid. The networking opportunities were invaluable."
+                    </div>
+                    <div class="testimonial-text lang-es hidden" id="testimonial3-es">
+                        "El programa Cloud & DevOps superó mis expectativas. Trabajamos con infraestructura real de AWS, contenedores Docker y clusters de Kubernetes. El equipo de servicios profesionales me ayudó a prepararme para las entrevistas y negociar mi oferta. Ahora trabajo como Ingeniero DevOps en una empresa tecnológica líder aquí en Madrid. Las oportunidades de networking fueron invaluables."
+                    </div>
+                    
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Anna R." id="author-img">
+                        <div>
+                            <h4 id="author-name">Anna R.</h4>
+                            <p class="lang-en active-testimonial" id="author-role-en">Data Science Graduate</p>
+                            <p class="lang-es hidden" id="author-role-es">Graduada en Ciencia de Datos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang-en">Contact Us</h2>
+                <h2 class="lang-es hidden">Contáctanos</h2>
+                <p class="lang-en">Have questions? Get in touch with our admissions team.</p>
+                <p class="lang-es hidden">¿Tienes preguntas? Ponte en contacto con nuestro equipo de admisiones.</p>
+            </div>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName" class="lang-en">Your Name *</label>
+                            <label for="contactName" class="lang-es hidden">Tu Nombre *</label>
+                            <input type="text" id="contactName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail" class="lang-en">Your Email *</label>
+                            <label for="contactEmail" class="lang-es hidden">Tu Email *</label>
+                            <input type="email" id="contactEmail" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactSubject" class="lang-en">Subject</label>
+                        <label for="contactSubject" class="lang-es hidden">Asunto</label>
+                        <input type="text" id="contactSubject" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactMessage" class="lang-en">Your Message *</label>
+                        <label for="contactMessage" class="lang-es hidden">Tu Mensaje *</label>
+                        <textarea id="contactMessage" class="form-control" required minlength="10"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary lang-en" style="width: 100%;">Send Message</button>
+                    <button type="submit" class="btn btn-primary lang-es hidden" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Partners - FIXED LOGOS -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="partners-title">
+                <h3 class="lang-en">Our Industry Partners</h3>
+                <h3 class="lang-es hidden">Nuestros Socios de la Industria</h3>
+            </div>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/1024px-Microsoft_logo.svg.png" alt="Microsoft">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/240px-CSS3_logo.svg.png" alt="CSS3">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1280px-Cisco_logo_blue_2016.svg.png" alt="Cisco">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_of_Twitter.svg/1245px-Logo_of_Twitter.svg.png" alt="Twitter">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/2560px-Amazon_Web_Services_Logo.svg.png" alt="AWS" style="max-height: 40px;">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/2560px-Google_2015_logo.svg.png" alt="Google" style="max-height: 40px;">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <div class="logo-top">
+                                <div class="logo-code">&lt;MA&gt;</div>
+                            </div>
+                            <div class="logo-bottom"></div>
+                        </div>
+                        <div class="logo-text">Madrid<span>Academy</span></div>
+                    </div>
+                    <p class="lang-en">Premier technology education in the heart of Madrid. Transforming students into industry-ready tech professionals.</p>
+                    <p class="lang-es hidden">Educación tecnológica de primer nivel en el corazón de Madrid. Transformando estudiantes en profesionales tecnológicos listos para la industria.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="lang-en">Quick Links</h4>
+                    <h4 class="lang-es hidden">Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#home" class="lang-en">Home</a><a href="#home" class="lang-es hidden">Inicio</a></li>
+                        <li><a href="#courses" class="lang-en">Courses</a><a href="#courses" class="lang-es hidden">Cursos</a></li>
+                        <li><a href="#programs" class="lang-en">Programs</a><a href="#programs" class="lang-es hidden">Programas</a></li>
+                        <li><a href="#apply" class="lang-en">Apply</a><a href="#apply" class="lang-es hidden">Solicitar</a></li>
+                        <li><a href="#testimonials" class="lang-en">Testimonials</a><a href="#testimonials" class="lang-es hidden">Testimonios</a></li>
+                        <li><a href="#contact" class="lang-en">Contact</a><a href="#contact" class="lang-es hidden">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 class="lang-en">Contact Info</h4>
+                    <h4 class="lang-es hidden">Información de Contacto</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="lang-en">Calle de la Tecnología 123<br>Madrid, 28013<br>Spain</span>
+                            <span class="lang-es hidden">Calle de la Tecnología 123<br>Madrid, 28013<br>España</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+34 91 123 45 67</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@madridacademy.es</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="lang-en">&copy; 2023 Madrid Academy. All rights reserved.</p>
+                <p class="lang-es hidden">&copy; 2023 Madrid Academy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Chatbot -->
+    <div class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </div>
+    
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> <span class="lang-en">Madrid Academy Assistant</span><span class="lang-es hidden">Asistente de Madrid Academy</span></h4>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message lang-en">Hello! I'm your Madrid Academy assistant. How can I help you today?</div>
+            <div class="message bot-message lang-es hidden">¡Hola! Soy tu asistente de Madrid Academy. ¿Cómo puedo ayudarte hoy?</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Type your message..." class="lang-en" />
+            <input type="text" id="chatbotInputEs" placeholder="Escribe tu mensaje..." class="lang-es hidden" />
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Language Switcher
+        const englishFlag = document.getElementById('englishFlag');
+        const spanishFlag = document.getElementById('spanishFlag');
+        const body = document.body;
+        
+        englishFlag.addEventListener('click', () => {
+            body.classList.remove('show-es');
+            englishFlag.classList.add('active');
+            spanishFlag.classList.remove('active');
+            updateTestimonialDisplay();
+            updateChatbotLanguage();
+        });
+        
+        spanishFlag.addEventListener('click', () => {
+            body.classList.add('show-es');
+            spanishFlag.classList.add('active');
+            englishFlag.classList.remove('active');
+            updateTestimonialDisplay();
+            updateChatbotLanguage();
+        });
+        
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const moonIcon = darkModeToggle.querySelector('i');
+        
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                moonIcon.className = 'fas fa-sun';
+                darkModeToggle.title = 'Toggle light mode';
+            } else {
+                moonIcon.className = 'fas fa-moon';
+                darkModeToggle.title = 'Toggle dark mode';
+            }
+        });
+        
+        // Mobile Navigation
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Sticky Header on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Programs Expand/Collapse
+        document.querySelectorAll('.program-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const programItem = header.parentElement;
+                programItem.classList.toggle('active');
+            });
+        });
+        
+        // Testimonials Navigation - FIXED VERSION
+        const testimonialPersons = document.querySelectorAll('.testimonial-person');
+        const testimonialTextsEn = {
+            1: document.getElementById('testimonial1-en'),
+            2: document.getElementById('testimonial2-en'),
+            3: document.getElementById('testimonial3-en')
+        };
+        
+        const testimonialTextsEs = {
+            1: document.getElementById('testimonial1-es'),
+            2: document.getElementById('testimonial2-es'),
+            3: document.getElementById('testimonial3-es')
+        };
+        
+        const authorImg = document.getElementById('author-img');
+        const authorName = document.getElementById('author-name');
+        const authorRoleEn = document.getElementById('author-role-en');
+        const authorRoleEs = document.getElementById('author-role-es');
+        
+        const authorImages = {
+            1: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80',
+            2: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80',
+            3: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'
+        };
+        
+        const authorNames = {
+            1: 'Anna R.',
+            2: 'David M.',
+            3: 'Sophie T.'
+        };
+        
+        const authorRoles = {
+            1: { en: 'Data Science Graduate', es: 'Graduada en Ciencia de Datos' },
+            2: { en: 'Full-Stack Graduate', es: 'Graduado en Full-Stack' },
+            3: { en: 'Cloud Engineering Graduate', es: 'Graduada en Ingeniería Cloud' }
+        };
+        
+        // Store current active testimonial
+        let activeTestimonialId = 1;
+        
+        function updateTestimonialDisplay() {
+            // Hide all testimonials first
+            Object.values(testimonialTextsEn).forEach(testimonial => {
+                testimonial.classList.add('hidden');
+                testimonial.classList.remove('active-testimonial');
+            });
+            
+            Object.values(testimonialTextsEs).forEach(testimonial => {
+                testimonial.classList.add('hidden');
+                testimonial.classList.remove('active-testimonial');
+            });
+            
+            // Show the correct testimonial based on language and active testimonial
+            if (body.classList.contains('show-es')) {
+                testimonialTextsEs[activeTestimonialId].classList.remove('hidden');
+                testimonialTextsEs[activeTestimonialId].classList.add('active-testimonial');
+            } else {
+                testimonialTextsEn[activeTestimonialId].classList.remove('hidden');
+                testimonialTextsEn[activeTestimonialId].classList.add('active-testimonial');
+            }
+            
+            // Update author info
+            authorImg.src = authorImages[activeTestimonialId];
+            authorName.textContent = authorNames[activeTestimonialId];
+            
+            if (body.classList.contains('show-es')) {
+                authorRoleEn.classList.add('hidden');
+                authorRoleEs.classList.remove('hidden');
+                authorRoleEs.textContent = authorRoles[activeTestimonialId].es;
+            } else {
+                authorRoleEn.classList.remove('hidden');
+                authorRoleEs.classList.add('hidden');
+                authorRoleEn.textContent = authorRoles[activeTestimonialId].en;
+            }
+        }
+        
+        testimonialPersons.forEach(person => {
+            person.addEventListener('click', () => {
+                // Remove active class from all
+                testimonialPersons.forEach(p => p.classList.remove('active'));
+                // Add active class to clicked
+                person.classList.add('active');
+                // Update active testimonial ID
+                activeTestimonialId = person.getAttribute('data-testimonial');
+                // Update display
+                updateTestimonialDisplay();
+            });
+        });
+        
+        // Initialize testimonials
+        updateTestimonialDisplay();
+        
+        // Application Form Submission
+        const applicationForm = document.getElementById('applicationForm');
+        applicationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                country: document.getElementById('country').value,
+                program: document.getElementById('program').value,
+                message: document.getElementById('message').value,
+                type: 'application'
+            };
+            
+            // Simple form validation
+            if (!formData.name || !formData.email || !formData.program) {
+                alert(body.classList.contains('show-es') 
+                    ? 'Por favor, complete todos los campos obligatorios.' 
+                    : 'Please fill in all required fields.');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            // For now, we'll just show an alert
+            if (body.classList.contains('show-es')) {
+                alert('¡Gracias por su solicitud! Nos pondremos en contacto con usted dentro de 24 horas.');
+            } else {
+                alert('Thank you for your application! We will contact you within 24 hours.');
+            }
+            
+            // Reset form
+            applicationForm.reset();
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('contactSubject').value,
+                message: document.getElementById('contactMessage').value,
+                type: 'contact'
+            };
+            
+            // Simple form validation
+            if (!formData.name || !formData.email || !formData.message) {
+                alert(body.classList.contains('show-es') 
+                    ? 'Por favor, complete todos los campos obligatorios.' 
+                    : 'Please fill in all required fields.');
+                return;
+            }
+            
+            // In a real application, you would send this data to happyroomlondon@gmail.com
+            // For now, we'll just show an alert
+            if (body.classList.contains('show-es')) {
+                alert('¡Mensaje enviado! Nos pondremos en contacto con usted pronto.');
+            } else {
+                alert('Message sent! We will contact you soon.');
+            }
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Chatbot functionality
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotInputEs = document.getElementById('chatbotInputEs');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        
+        chatbotToggle.addEventListener('click', () => {
+            chatbotContainer.style.display = 'flex';
+        });
+        
+        chatbotClose.addEventListener('click', () => {
+            chatbotContainer.style.display = 'none';
+        });
+        
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            
+            // Add language class based on current language
+            if (body.classList.contains('show-es')) {
+                messageDiv.classList.add('lang-es');
+            } else {
+                messageDiv.classList.add('lang-en');
+            }
+            
+            messageDiv.textContent = message;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        // Improved AI Chatbot with better responses
+        function getBotResponse(userMessage) {
+            const userMessageLower = userMessage.toLowerCase();
+            const isSpanish = body.classList.contains('show-es');
+            
+            // Course/program related questions
+            if (userMessageLower.includes('course') || userMessageLower.includes('program') || 
+                userMessageLower.includes('curso') || userMessageLower.includes('programa')) {
+                
+                if (userMessageLower.includes('data') || userMessageLower.includes('ciencia')) {
+                    return isSpanish ? 
+                        "Nuestro programa de Ciencia de Datos e IA tiene una duración de 12 semanas y cuesta €2,400. Cubre Python, aprendizaje automático, visualización de datos y más. ¿Te gustaría saber más detalles?" :
+                        "Our Data Science & AI program is 12 weeks long and costs €2,400. It covers Python, machine learning, data visualization, and more. Would you like more details?";
+                }
+                else if (userMessageLower.includes('full') || userMessageLower.includes('stack') || 
+                         userMessageLower.includes('desarrollo')) {
+                    return isSpanish ?
+                        "El programa de Desarrollo Full-Stack dura 16 semanas y cuesta €2,800. Enseñamos React, Node.js, bases de datos y desarrollo de aplicaciones web completas." :
+                        "The Full-Stack Development program is 16 weeks long and costs €2,800. We teach React, Node.js, databases, and complete web application development.";
+                }
+                else if (userMessageLower.includes('cloud') || userMessageLower.includes('devops')) {
+                    return isSpanish ?
+                        "Nuestro programa de Ingeniería Cloud & DevOps dura 14 semanas y cuesta €2,600. Cubre AWS, Docker, Kubernetes y pipelines CI/CD." :
+                        "Our Cloud & DevOps Engineering program is 14 weeks long and costs €2,600. It covers AWS, Docker, Kubernetes, and CI/CD pipelines.";
+                }
+                else if (userMessageLower.includes('cyber') || userMessageLower.includes('seguridad')) {
+                    return isSpanish ?
+                        "El programa de Ciberseguridad es de 15 semanas y cuesta €2,700. Incluye hacking ético, seguridad de redes, criptografía y respuesta a incidentes." :
+                        "The Cybersecurity program is 15 weeks long and costs €2,700. It includes ethical hacking, network security, cryptography, and incident response.";
+                }
+                else {
+                    return isSpanish ?
+                        "Ofrecemos 4 programas principales: Ciencia de Datos e IA (€2,400), Desarrollo Full-Stack (€2,800), Ingeniería Cloud & DevOps (€2,600) y Ciberseguridad (€2,700). ¿Sobre cuál te gustaría saber más?" :
+                        "We offer 4 main programs: Data Science & AI (€2,400), Full-Stack Development (€2,800), Cloud & DevOps Engineering (€2,600), and Cybersecurity (€2,700). Which one would you like to know more about?";
+                }
+            }
+            
+            // Pricing questions
+            else if (userMessageLower.includes('price') || userMessageLower.includes('cost') || 
+                     userMessageLower.includes('coste') || userMessageLower.includes('precio')) {
+                return isSpanish ?
+                    "Nuestros programas cuestan entre €2,400 y €2,800. También ofrecemos becas y planes de pago flexibles. ¿Te gustaría que te envíe información sobre nuestras opciones de financiamiento?" :
+                    "Our programs range from €2,400 to €2,800. We also offer scholarships and flexible payment plans. Would you like me to send you information about our financing options?";
+            }
+            
+            // Application questions
+            else if (userMessageLower.includes('apply') || userMessageLower.includes('application') || 
+                     userMessageLower.includes('solicitar') || userMessageLower.includes('inscripción')) {
+                return isSpanish ?
+                    "Puedes solicitar completando el formulario en nuestra página web. Necesitarás tu información personal, antecedentes educativos y una breve declaración personal. ¿Necesitas ayuda con algún paso específico?" :
+                    "You can apply by completing the form on our website. You'll need your personal information, educational background, and a brief personal statement. Do you need help with any specific step?";
+            }
+            
+            // Duration questions
+            else if (userMessageLower.includes('how long') || userMessageLower.includes('duration') || 
+                     userMessageLower.includes('duración') || userMessageLower.includes('cuánto tiempo')) {
+                return isSpanish ?
+                    "Nuestros programas duran entre 12 y 16 semanas, dependiendo del programa. Son intensivos y de tiempo completo para prepararte rápidamente para una carrera tecnológica." :
+                    "Our programs last between 12 and 16 weeks, depending on the program. They are intensive and full-time to quickly prepare you for a tech career.";
+            }
+            
+            // Location questions
+            else if (userMessageLower.includes('where') || userMessageLower.includes('location') || 
+                     userMessageLower.includes('ubicación') || userMessageLower.includes('dónde')) {
+                return isSpanish ?
+                    "Madrid Academy está ubicada en el corazón de Madrid, España. Nuestra dirección es Calle de la Tecnología 123, Madrid 28013. ¿Necesitas direcciones específicas?" :
+                    "Madrid Academy is located in the heart of Madrid, Spain. Our address is Calle de la Tecnología 123, Madrid 28013. Do you need specific directions?";
+            }
+            
+            // Scholarship questions
+            else if (userMessageLower.includes('scholarship') || userMessageLower.includes('financial aid') || 
+                     userMessageLower.includes('beca') || userMessageLower.includes('ayuda financiera')) {
+                return isSpanish ?
+                    "Sí, ofrecemos becas basadas en mérito y necesidad. También tenemos opciones de pago diferido y financiamiento. ¿Te gustaría que te envíe el formulario de solicitud de beca?" :
+                    "Yes, we offer scholarships based on merit and need. We also have deferred payment options and financing. Would you like me to send you the scholarship application form?";
+            }
+            
+            // Job placement questions
+            else if (userMessageLower.includes('job') || userMessageLower.includes('career') || 
+                     userMessageLower.includes('empleo') || userMessageLower.includes('carrera')) {
+                return isSpanish ?
+                    "El 92% de nuestros graduados consiguen empleo en el sector tecnológico dentro de los 3 meses posteriores a la graduación. Ofrecemos preparación para entrevistas, creación de CV y conexiones con empresas asociadas." :
+                    "92% of our graduates secure jobs in the tech sector within 3 months of graduation. We offer interview preparation, resume building, and connections with partner companies.";
+            }
+            
+            // General greetings
+            else if (userMessageLower.includes('hello') || userMessageLower.includes('hi') || 
+                     userMessageLower.includes('hola') || userMessageLower.includes('buenas')) {
+                return isSpanish ?
+                    "¡Hola! Soy el asistente de Madrid Academy. Puedo ayudarte con información sobre nuestros programas, precios, proceso de solicitud y más. ¿En qué puedo ayudarte hoy?" :
+                    "Hello! I'm the Madrid Academy assistant. I can help you with information about our programs, pricing, application process, and more. How can I assist you today?";
+            }
+            
+            // Thank you responses
+            else if (userMessageLower.includes('thank') || userMessageLower.includes('gracias')) {
+                return isSpanish ?
+                    "¡De nada! Si tienes más preguntas, no dudes en preguntar. ¿Hay algo más en lo que pueda ayudarte?" :
+                    "You're welcome! If you have more questions, feel free to ask. Is there anything else I can help you with?";
+            }
+            
+            // Default response
+            else {
+                return isSpanish ?
+                    "Gracias por tu mensaje. ¿Te gustaría saber más sobre nuestros programas, precios, becas, proceso de solicitud u oportunidades laborales después de la graduación?" :
+                    "Thanks for your message. Would you like to know more about our programs, pricing, scholarships, application process, or job opportunities after graduation?";
+            }
+        }
+        
+        function updateChatbotLanguage() {
+            // Clear chatbot messages and add new welcome message
+            chatbotMessages.innerHTML = '';
+            
+            if (body.classList.contains('show-es')) {
+                addMessage('¡Hola! Soy tu asistente de Madrid Academy. ¿Cómo puedo ayudarte hoy?', false);
+            } else {
+                addMessage('Hello! I\'m your Madrid Academy assistant. How can I help you today?', false);
+            }
+        }
+        
+        function sendChatbotMessage() {
+            let userMessage = '';
+            
+            if (body.classList.contains('show-es')) {
+                userMessage = chatbotInputEs.value.trim();
+                chatbotInputEs.value = '';
+            } else {
+                userMessage = chatbotInput.value.trim();
+                chatbotInput.value = '';
+            }
+            
+            if (userMessage) {
+                addMessage(userMessage, true);
+                
+                // Simulate typing delay
+                setTimeout(() => {
+                    const botResponse = getBotResponse(userMessage);
+                    addMessage(botResponse, false);
+                }, 1000);
+            }
+        }
+        
+        chatbotSend.addEventListener('click', sendChatbotMessage);
+        
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChatbotMessage();
+            }
+        });
+        
+        chatbotInputEs.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChatbotMessage();
+            }
+        });
+        
+        // Initialize chatbot input display based on language
+        function updateChatbotInputDisplay() {
+            if (body.classList.contains('show-es')) {
+                chatbotInput.classList.add('hidden');
+                chatbotInputEs.classList.remove('hidden');
+            } else {
+                chatbotInput.classList.remove('hidden');
+                chatbotInputEs.classList.add('hidden');
+            }
+        }
+        
+        // Update chatbot when language changes
+        englishFlag.addEventListener('click', updateChatbotInputDisplay);
+        spanishFlag.addEventListener('click', updateChatbotInputDisplay);
+        
+        // Initialize
+        updateChatbotInputDisplay();
+        
+        // Fix scrolling offset for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
